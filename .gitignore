@@ -1,0 +1,60 @@
+# Plantilla oficial de Unity (github/gitignore - Unity.gitignore), adaptada
+
+# Carpetas que Unity genera automáticamente (no se suben)
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Plugins de assets que se regeneran
+/[Aa]ssets/Plugins/Editor/JetBrains*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Carpetas y archivos de los editores de código
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Metadatos de archivos ignorados
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Informes de fallos
+sysinfo.txt
+
+# Compilaciones
+*.apk
+*.aab
+*.unitypackage
+*.app
+crashlytics-build.properties
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+desktop.ini
