@@ -39,17 +39,7 @@ public class MovimientoJugador : MonoBehaviour
         Vector2 entrada = accionMover.ReadValue<Vector2>();
 
         // Dirección relativa a la cámara (W = hacia donde mira la cámara)
-        Vector3 adelante = camara.forward;
-        adelante.y = 0f;
-        adelante.Normalize();
-
-        Vector3 derecha = camara.right;
-        derecha.y = 0f;
-        derecha.Normalize();
-
-        Vector3 direccion = adelante * entrada.y + derecha * entrada.x;
-        if (direccion.magnitude > 1f)
-            direccion.Normalize();
+        Vector3 direccion = CalcularDireccion(entrada, camara.forward, camara.right);
 
         // Girar suavemente hacia donde se mueve
         if (direccion.sqrMagnitude > 0.01f)
@@ -64,11 +54,37 @@ public class MovimientoJugador : MonoBehaviour
             velocidadVertical = -2f;   // La mantiene pegada al suelo
 
         if (controller.isGrounded && accionSaltar.WasPressedThisFrame())
-            velocidadVertical = Mathf.Sqrt(alturaSalto * -2f * gravedad);
+            velocidadVertical = CalcularVelocidadSalto(alturaSalto, gravedad);
 
         velocidadVertical += gravedad * Time.deltaTime;
 
         Vector3 movimiento = direccion * velocidad + Vector3.up * velocidadVertical;
         controller.Move(movimiento * Time.deltaTime);
+    }
+
+    // ---- Lógica separada en métodos estáticos para poder probarla con NUnit ----
+
+    // Convierte la entrada (WASD o joystick) en una dirección horizontal relativa a la cámara.
+    public static Vector3 CalcularDireccion(Vector2 entrada, Vector3 adelanteCamara, Vector3 derechaCamara)
+    {
+        Vector3 adelante = adelanteCamara;
+        adelante.y = 0f;
+        adelante.Normalize();
+
+        Vector3 derecha = derechaCamara;
+        derecha.y = 0f;
+        derecha.Normalize();
+
+        Vector3 direccion = adelante * entrada.y + derecha * entrada.x;
+        if (direccion.magnitude > 1f)
+            direccion.Normalize();   // En diagonal no va más rápido
+
+        return direccion;
+    }
+
+    // Velocidad vertical inicial necesaria para alcanzar una altura de salto concreta.
+    public static float CalcularVelocidadSalto(float alturaSalto, float gravedad)
+    {
+        return Mathf.Sqrt(alturaSalto * -2f * gravedad);
     }
 }
