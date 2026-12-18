@@ -1823,6 +1823,7 @@ GameObject:
   - component: {fileID: 2113157981}
   - component: {fileID: 2113157980}
   - component: {fileID: 2113157985}
+  - component: {fileID: 2113157986}
   m_Layer: 0
   m_Name: Jugadora
   m_TagString: Player
@@ -1963,6 +1964,83 @@ MonoBehaviour:
   radio: 1
   duracionEfecto: 0.15
   colorEfecto: {r: 0.85, g: 0.9, b: 1, a: 1}
+  anguloTajo: 45
+--- !u!114 &2113157986
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2113157979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5bde456ae4ec394e9e283763590f91d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: LaSendaDeJade::LanzarShurikens
+  municionMaxima: 10
+  municionInicial: 5
+  dano: 1
+  velocidadShuriken: 20
+  tiempoRecarga: 0.3
+  alcance: 30
+  camara: {fileID: 0}
+--- !u!1001 &7078197333922712639
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7466126235075514360, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8888981219768030163, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
+      propertyPath: m_Name
+      value: RecogidaShurikens
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 16843fc27cfb1f84c92b3b6dd60ff55a, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1975,3 +2053,4 @@ SceneRoots:
   - {fileID: 536395160}
   - {fileID: 171429817}
   - {fileID: 136215509}
+  - {fileID: 7078197333922712639}
