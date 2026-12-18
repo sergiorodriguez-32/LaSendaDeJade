@@ -1,5 +1,6 @@
 using NUnit.Framework;
 
+// Pruebas del tiempo de recarga (Cooldown) que usan la katana y los shurikens.
 public class CooldownTests
 {
     [Test]

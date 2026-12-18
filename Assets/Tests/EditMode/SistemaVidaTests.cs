@@ -1,6 +1,7 @@
 using System;
 using NUnit.Framework;
 
+// Pruebas de la lógica de la vida: recibir daño, morir y curarse.
 public class SistemaVidaTests
 {
     [Test]

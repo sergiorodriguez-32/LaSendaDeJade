@@ -7,26 +7,27 @@ using UnityEngine.InputSystem;
 public class MovimientoJugador : MonoBehaviour
 {
     [Header("Movimiento")]
-    public float velocidad = 5f;
-    public float velocidadGiro = 10f;
+    public float velocidad = 5f;         // Metros por segundo al caminar
+    public float velocidadGiro = 10f;    // Rapidez con la que se gira hacia donde camina
 
     [Header("Salto")]
-    public float alturaSalto = 1.5f;
-    public float gravedad = -20f;
+    public float alturaSalto = 1.5f;     // Metros que sube al saltar
+    public float gravedad = -20f;        // Más fuerte que la real (-9,8) para que el salto no sea "flotante"
 
     [Header("Referencias")]
     public Transform camara;   // Si se deja vacío, usa la Main Camera
 
-    private CharacterController controller;
-    private InputAction accionMover;
-    private InputAction accionSaltar;
-    private float velocidadVertical;
+    private CharacterController controller;   // Mueve a la ninja chocando con las paredes
+    private InputAction accionMover;          // Acción "Move" (WASD, flechas o joystick izquierdo)
+    private InputAction accionSaltar;         // Acción "Jump" (espacio o A/X del mando)
+    private float velocidadVertical;          // Velocidad hacia arriba (+) o hacia abajo (-)
 
+    // Prepara el controlador, las acciones de entrada y la cámara
     void Start()
     {
         controller = GetComponent<CharacterController>();
 
-        // Acciones del Input System del proyecto (WASD, mando y, más adelante, joystick táctil)
+        // Acciones del Input System del proyecto (funcionan con teclado y con mando)
         accionMover = InputSystem.actions.FindAction("Move");
         accionSaltar = InputSystem.actions.FindAction("Jump");
 
@@ -34,9 +35,10 @@ public class MovimientoJugador : MonoBehaviour
             camara = Camera.main.transform;
     }
 
+    // Cada fotograma: lee la entrada, gira, aplica gravedad y salto, y mueve a la ninja
     void Update()
     {
-        Vector2 entrada = accionMover.ReadValue<Vector2>();
+        Vector2 entrada = accionMover.ReadValue<Vector2>();   // x = izquierda/derecha, y = atrás/adelante
 
         // Dirección relativa a la cámara (W = hacia donde mira la cámara)
         Vector3 direccion = CalcularDireccion(entrada, camara.forward, camara.right);
